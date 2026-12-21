@@ -1,0 +1,257 @@
+<title>Shaurya's Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Shaurya's lab: a modern light blue portfolio with projects (ECHOES, VoiceView, Back Buddy), experiences timeline, clubs and communities, his build process, interests and a contact form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef5fc;
+  --surface: #ffffff;
+  --ink: #0b1f33;
+  --muted: #4b6280;
+  --line: #c9dbef;
+  --accent: #2563eb;
+  --soft: #dbeafe;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+}
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(48px, 9vw, 96px); line-height: 0.95; letter-spacing: -0.02em; }
+h1 em { color: var(--accent); }
+h2 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(30px, 4.5vw, 42px); line-height: 1.1; margin-bottom: 20px; }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+p { margin: 0 0 12px; max-width: 62ch; color: var(--ink); }
+.muted { color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 3px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 72px; }
+section { scroll-margin-top: 24px; }
+
+.hero { display: grid; gap: 20px; }
+.hero .lede { font-size: 20px; color: var(--muted); max-width: 52ch; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font: inherit; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--ink); cursor: pointer; }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+span.pill { cursor: default; }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.project:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -18px rgba(37,99,235,0.35); }
+.project[hidden] { display: none; }
+.project .meta { font-size: 13px; color: var(--muted); }
+.project p { font-size: 15px; color: var(--muted); margin: 0; }
+.project .icon { font-size: 28px; line-height: 1; }
+
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); display: grid; gap: 28px; }
+.timeline li { position: relative; padding-left: 28px; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.timeline .year { font-size: 13px; font-weight: 600; color: var(--accent); }
+.timeline .type { display: inline-block; font-size: 12px; background: var(--soft); color: var(--accent); border-radius: 999px; padding: 2px 10px; margin-left: 8px; }
+.timeline h3 { margin: 4px 0 6px; }
+.timeline p { color: var(--muted); font-size: 15px; margin: 0 0 4px; }
+
+.clubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.club { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 8px; min-width: 0; }
+.club .focus { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.club p { font-size: 15px; color: var(--muted); margin: 0; }
+.club .status { font-size: 13px; color: var(--ink); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.steps strong { display: block; color: var(--accent); margin-bottom: 4px; }
+.steps span { color: var(--muted); font-size: 15px; }
+
+form { display: grid; gap: 14px; max-width: 560px; }
+label { font-size: 14px; font-weight: 600; color: var(--muted); }
+input, textarea { width: 100%; font: inherit; font-size: 16px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+input:focus, textarea:focus { outline: 3px solid #93c5fd; outline-offset: 0; border-color: var(--accent); }
+button.send { font: inherit; font-size: 15px; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; justify-self: start; }
+button.send:hover { background: #1d4ed8; }
+button.send:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+#log { min-height: 1.5em; color: var(--muted); font-size: 15px; }
+
+footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Questions → Ideas → Experiments → Impact</p>
+    <h1>Shaurya's <em>lab</em></h1>
+    <p class="lede">I'm a student who turns questions into things I can test, build, and improve. I'm exploring AI, psychology, mathematics, and entrepreneurship, especially where they meet real-world problems.</p>
+    <p class="muted">Currently working with <a href="http://the.why.co" target="_blank" rel="noopener">the.why.co</a>, getting hands-on experience with real-world entrepreneurship.</p>
+    <div class="pill-row" aria-label="Focus areas">
+      <span class="pill">AI</span>
+      <span class="pill">Psychology</span>
+      <span class="pill">Mathematics</span>
+      <span class="pill">Entrepreneurship</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="work-h">
+    <p class="eyebrow">Selected work</p>
+    <h2 id="work-h">Experiments that show how I think</h2>
+    <div class="pill-row" role="group" aria-label="Filter projects" style="margin-bottom:20px">
+      <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="pill" data-filter="tech" aria-pressed="false">Tech</button>
+      <button type="button" class="pill" data-filter="product" aria-pressed="false">Product</button>
+    </div>
+    <div class="projects">
+      <article class="project" data-cat="tech">
+        <span class="icon" aria-hidden="true">💻</span>
+        <h3>ECHOES: Start to a Smart School</h3>
+        <p>Turns the school into a living lab. Students observe real systems like electricity, water, and waste, and ask what is happening and why.</p>
+        <span class="meta">Tech · Concept · 2026</span>
+      </article>
+      <article class="project" data-cat="tech">
+        <span class="icon" aria-hidden="true">👓</span>
+        <h3>VoiceView</h3>
+        <p>A smart-glasses concept that helps deaf and hard-of-hearing users understand speakers, emotion cues, and important sounds around them.</p>
+        <span class="meta">Tech · Concept · 2026</span>
+      </article>
+      <article class="project" data-cat="product">
+        <span class="icon" aria-hidden="true">🪑</span>
+        <h3>Back Buddy</h3>
+        <p>A posture-focused chair accessory that detects long sitting and reminds you to take a movement break.</p>
+        <span class="meta">Product · Prototype · 2026</span>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <p class="eyebrow">Experiences</p>
+    <h2 id="exp-h">Timeline</h2>
+    <ol class="timeline">
+      <li>
+        <span class="year">2026<span class="type">Other</span></span>
+        <h3>Trinity College London: Vocal Qualifications</h3>
+        <p>Grade 1 Rock &amp; Pop Vocals and Grade 2 Classical Singing.</p>
+        <p>Learned: developed vocal skills across contemporary rock, pop, and classical singing.</p>
+      </li>
+      <li>
+        <span class="year">2026<span class="type">Experiment</span></span>
+        <h3>ECHOES: Start to a Smart School</h3>
+        <p>Role: research, ideation, presentation, AI and app concept development.</p>
+        <p>Learned: turning a broad problem into a testable concept.</p>
+      </li>
+      <li>
+        <span class="year">2026<span class="type">Experiment</span></span>
+        <h3>VoiceView</h3>
+        <p>Role: concept development, problem exploration, feature thinking, presentation.</p>
+        <p>Learned: designing technology around real user needs.</p>
+      </li>
+      <li>
+        <span class="year">2026<span class="type">Experiment</span></span>
+        <h3>Back Buddy</h3>
+        <p>Role: idea development, presentation, product thinking.</p>
+        <p>Learned: thinking about simple product ideas that solve everyday problems.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="clubs-h">
+    <p class="eyebrow">Clubs &amp; communities</p>
+    <h2 id="clubs-h">Where I spend time</h2>
+    <div class="clubs">
+      <article class="club">
+        <span class="focus">Technology</span>
+        <h3>Byte Club</h3>
+        <p>Junior Member</p>
+        <a href="https://byteclub.co.in/" target="_blank" rel="noopener">byteclub.co.in</a>
+        <span class="status">In progress</span>
+      </article>
+      <article class="club">
+        <span class="focus">Innovation</span>
+        <h3>ATL Club</h3>
+        <p>Pitching and presentation</p>
+        <span class="status">In progress</span>
+      </article>
+      <article class="club">
+        <span class="focus">Literature &amp; Games</span>
+        <h3>Literati</h3>
+        <p>Member</p>
+        <span class="status">In progress</span>
+      </article>
+      <article class="club">
+        <span class="focus">Entrepreneurship</span>
+        <h3>The Founders Collective</h3>
+        <p>Ideation Lab Member</p>
+        <span class="status">In progress</span>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <p class="eyebrow">How I build</p>
+    <h2 id="how-h">Six steps, in order</h2>
+    <ol class="steps">
+      <li><strong>1. Notice</strong><span>a problem or interesting question</span></li>
+      <li><strong>2. Research</strong><span>before jumping to a solution</span></li>
+      <li><strong>3. Explore</strong><span>multiple possibilities</span></li>
+      <li><strong>4. Prototype</strong><span>the strongest idea</span></li>
+      <li><strong>5. Test</strong><span>what works and what doesn't</span></li>
+      <li><strong>6. Reflect</strong><span>and improve</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="about-h">
+    <p class="eyebrow">About me</p>
+    <h2 id="about-h">Interests that overlap</h2>
+    <p>I don't like keeping interests in separate boxes. A question from a book can turn into a research rabbit hole. A game makes me wonder how it was designed. A trip gives me a new perspective.</p>
+    <div class="pill-row" style="margin-top:16px">
+      <span class="pill">🎮 Video games</span>
+      <span class="pill">✈️ Travel</span>
+      <span class="pill">📚 Reading</span>
+      <span class="pill">🎾 Tennis</span>
+      <span class="pill">🎸 Guitar</span>
+      <span class="pill">🧠 Ideas &amp; questions</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact-h">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-h">Let's talk</h2>
+    <p><a href="mailto:shauryasinghal75@gmail.com">shauryasinghal75@gmail.com</a></p>
+    <p class="muted">Discord: ecplisera_</p>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top:20px">
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="msg">Message</label>
+      <textarea id="msg" name="msg" rows="4" required></textarea>
+      <button type="submit" class="send">Send message</button>
+      
+    </form>
+  </section>
+
+  <footer>Last updated October 2026 · Questions → Ideas → Experiments → Impact</footer>
+</main>
+
+<script>
+(function () {
+  var filters = document.querySelectorAll("[data-filter]");
+  var cards = document.querySelectorAll(".project");
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      filters.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      cards.forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-cat") === f); });
+    });
+  });
+
+
+})();
+</script>
