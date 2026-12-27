@@ -1,6 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shaurya's Lab</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Shaurya's lab: a modern light blue portfolio with projects (ECHOES, VoiceView, Back Buddy), experiences timeline, clubs and communities, his build process, interests and a contact form.">
+<meta name="description" content="Shaurya is a student exploring AI, psychology, mathematics and entrepreneurship, and turning questions into things he can test, build and improve.">
+<meta name="theme-color" content="#eef5fc">
+<link rel="canonical" href="https://shauryasinghal75-arch.github.io/Shaurya-s-Lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shaurya's Lab">
+<meta property="og:description" content="Shaurya is a student exploring AI, psychology, mathematics and entrepreneurship, and turning questions into things he can test, build and improve.">
+<meta property="og:url" content="https://shauryasinghal75-arch.github.io/Shaurya-s-Lab/">
+<meta property="og:image" content="https://shauryasinghal75-arch.github.io/Shaurya-s-Lab/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root {
@@ -69,7 +84,7 @@ span.pill { cursor: default; }
 .club p { font-size: 15px; color: var(--muted); margin: 0; }
 .club .status { font-size: 13px; color: var(--ink); }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
 .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
 .steps strong { display: block; color: var(--accent); margin-bottom: 4px; }
 .steps span { color: var(--muted); font-size: 15px; }
@@ -83,20 +98,60 @@ button.send:hover { background: #1d4ed8; }
 button.send:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
 #log { min-height: 1.5em; color: var(--muted); font-size: 15px; }
 
-footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
-</style>
+textarea { resize: vertical; }
 
-<main class="wrap">
+/* Navigation */
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 20; background: var(--surface); padding: 10px 16px; border-radius: 12px; }
+.nav { position: sticky; top: 12px; z-index: 10; max-width: 980px; margin: 0 auto 48px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: 1 0 auto; text-align: center; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 999px; }
+.nav a:hover { color: var(--accent); }
+.nav a[aria-current] { background: var(--soft); color: #1d4ed8; }
+.nav a:focus-visible, .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: -1px; }
+section > h2 { scroll-margin-top: 116px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Hero buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 11px 22px; border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+.btn:hover { background: #1d4ed8; }
+.btn.alt { background: transparent; color: var(--accent); }
+.btn.alt:hover { background: var(--soft); }
+
+/* Clubs: live status dot, links lined up */
+.club { align-content: start; }
+.club .status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; margin-right: 8px; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Sections">
+  <a href="#work-h">Work</a>
+  <a href="#exp-h">Timeline</a>
+  <a href="#clubs-h">Clubs</a>
+  <a href="#how-h">Process</a>
+  <a href="#about-h">About</a>
+  <a href="#contact-h">Contact</a>
+</nav>
+
+<main class="wrap" id="main">
   <header class="hero">
     <p class="eyebrow">Questions → Ideas → Experiments → Impact</p>
     <h1>Shaurya's <em>lab</em></h1>
     <p class="lede">I'm a student who turns questions into things I can test, build, and improve. I'm exploring AI, psychology, mathematics, and entrepreneurship, especially where they meet real-world problems.</p>
     <p class="muted">Currently working with <a href="http://the.why.co" target="_blank" rel="noopener">the.why.co</a>, getting hands-on experience with real-world entrepreneurship.</p>
-    <div class="pill-row" aria-label="Focus areas">
+    <div class="pill-row" role="group" aria-label="Focus areas">
       <span class="pill">AI</span>
       <span class="pill">Psychology</span>
       <span class="pill">Mathematics</span>
       <span class="pill">Entrepreneurship</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="#work-h">See my work</a>
+      <a class="btn alt" href="#contact-h">Get in touch</a>
     </div>
   </header>
 
@@ -225,19 +280,20 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line)
     <h2 id="contact-h">Let's talk</h2>
     <p><a href="mailto:shauryasinghal75@gmail.com">shauryasinghal75@gmail.com</a></p>
     <p class="muted">Discord: ecplisera_</p>
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top:20px">
-      <input type="hidden" name="form-name" value="contact">
-      <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+    <form id="contact-form" action="mailto:shauryasinghal75@gmail.com" method="post" enctype="text/plain" style="margin-top:20px">
       <label for="name">Name</label>
       <input id="name" name="name" autocomplete="name" required>
       <label for="msg">Message</label>
       <textarea id="msg" name="msg" rows="4" required></textarea>
-      <button type="submit" class="send">Send message</button>
-      
+      <button type="submit" class="send">Write email</button>
+      <p id="log" role="status">This opens your email app with the message filled in.</p>
     </form>
   </section>
 
-  <footer>Last updated October 2026 · Questions → Ideas → Experiments → Impact</footer>
+  <footer>
+    <span>Last updated December 2026 · Questions → Ideas → Experiments → Impact</span>
+    <a href="#">Back to top</a>
+  </footer>
 </main>
 
 <script>
@@ -252,6 +308,40 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line)
     });
   });
 
+  // Contact form: GitHub Pages has no server, so hand the message to the visitor's email app.
+  var form = document.getElementById("contact-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var msg = form.elements.msg.value.trim();
+    document.getElementById("log").textContent =
+      "Your email app should open now. If it doesn't, write to shauryasinghal75@gmail.com.";
+    window.location.href = "mailto:shauryasinghal75@gmail.com?subject=" +
+      encodeURIComponent("Message from " + name + " via Shaurya's Lab") +
+      "&body=" + encodeURIComponent(msg + "\n\n" + name);
+  });
 
+  // Highlight the section being read in the navigation.
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  var heads = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var last = -2;
+  function mark() {
+    var cur = -1;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 200) cur = i; });
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = heads.length - 1;
+    if (cur === last) return;
+    last = cur;
+    links.forEach(function (a, i) {
+      if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    var nav = links[0].parentNode;
+    var a = links[Math.max(cur, 0)];
+    nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  window.addEventListener("resize", mark);
+  mark();
 })();
 </script>
+</body>
+</html>
